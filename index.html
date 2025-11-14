@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Header Top Bar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    .top-header-bar {
+        background-color: #0047FF;  
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+    }
+
+    .sign-in-text {
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 16px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        margin-left: 80px; 
+        text-decoration: none;
+    }
+
+    .search-container {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    /* Search Input Wrapper */
+    .search-input-wrapper {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px; 
+        width: 263px; 
+        height: 44px;
+        border-radius: 24.5px;
+        background-color: rgba(255, 255, 255, 0.2);
+        gap: 14px;
+    }
+
+    /* Search Icon */
+    .search-icon svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0; 
+    }
+
+    /* Search Input Field */
+    .search-input-wrapper input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: none;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+    }
+
+    .search-input-wrapper input::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Bag Icon Button */
+    .bag-icon-button {
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .bag-icon-button svg {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+    }
+
+    /* Navbar Padding */
+    .navbar {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    /* Logo */
+    .navbar-brand-custom {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #007bff !important;
+    }
+
+    /* Nav Links */
+    .nav-link {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        font-style: normal;
+        line-height: 100%;
+        letter-spacing: 0px;
+        text-align: center;
+        color: #000 !important;
+        margin-right: 1.5rem;
+    }
+
+    /* Dropdown Arrow */
+    .nav-item.dropdown .nav-link::after {
+        display: inline-block;
+        margin-left: .255em;
+        vertical-align: .255em;
+        content: "";
+        border-top: .3em solid;
+        border-right: .3em solid transparent;
+        border-bottom: 0;
+        border-left: .3em solid transparent;
+    }
+
+    .dropdown-menu {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: 0px;
+        text-align: start;
+    }
+    
+    /* --- Main Content Styling (Responsiveness Added Here) --- */
+    .main-container,
+    .main-container * {
+        box-sizing: border-box;
+    }
+
+    .main-container {
+        display: flex;
+        flex-direction: row;
+        gap: 22.08px;
+        align-items: stretch; 
+        justify-content: center;
+        padding: 20px;
+        max-width: 1440px; 
+        margin: auto;
+    }
+
+    .content-wrapper {
+        display: flex;
+        flex-direction: row; 
+        gap: 22.08px;
+        align-items: flex-start; 
+        justify-content: center;
+        flex-grow: 1;
+    }
+
+    .left-panel,
+    .right-panel {
+        background: var(--primary-1, rgba(0, 71, 255, 0.1));
+        border-radius: 11.04px;
+        display: flex;
+        align-items: flex-end; 
+        justify-content: center;
+        flex-basis: 30%; 
+        min-width: 250px; 
+        height: auto; 
+        min-height: 834.54px; 
+        position: relative;
+        overflow: hidden; 
+        box-shadow: 0px 1.34px 2.27px 0px rgba(68, 68, 68, 0.02),
+            0px 5.88px 4.7px 0px rgba(68, 68, 68, 0.04),
+            0px 14.43px 9.38px 0px rgba(68, 68, 68, 0.05),
+            0px 27.79px 18.39px 0px rgba(68, 68, 68, 0.06),
+            0px 46.76px 33.8px 0px rgba(68, 68, 68, 0.08),
+            0px 22.08px 57.72px 0px rgba(68, 68, 68, 0.04);
+        padding: 0; 
+    }
+
+    .left-panel-image,
+    .right-panel-image {
+        width: 100%; 
+        height: auto; 
+        max-height: 80%; 
+        object-fit: cover;
+        position: absolute; 
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%); 
+    }
+    
+    .right-panel-image {
+        max-width: 274.87px;
+        height: 627.01px;
+        width: auto; 
+    }
+
+    .center-content {
+        display: flex;
+        flex-direction: column;
+        gap: 30px; 
+        align-items: center;
+        justify-content: flex-start;
+        flex-basis: 40%; 
+        min-width: 300px;
+        max-width: 470.26px; 
+        position: relative;
+    }
+
+    .top-images-container,
+    .bottom-image {
+        width: 100%; 
+        height: auto;
+        min-height: 165.58px;
+        position: relative;
+    }
+
+    .top-images-bg {
+        background: var(--primary-1, rgba(0, 71, 255, 0.1));
+        border-radius: 11.04px;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        box-shadow: inherit;
+    }
+
+.top-images-inner {
+    position: relative;
+    width: 100%;
+    height: 160px; 
+}
+
+    .top-image-main,
+    .top-image-overlay {
+        width: calc(100% - 30px);
+        height: calc(100% - 10px); 
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%); 
+        object-fit: cover;
+        border-radius: 11.04px; 
+    }
+
+    .text-button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        position: relative;
+        padding: 0 10px;
+    }
+
+    /* ULTIMATE TEXT BOX */
+    .ultimate-box {
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        opacity: 1;
+    }
+
+    /* ULTIMATE TEXT */
+    .ultimate-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 80px; 
+        line-height: 100%;
+        letter-spacing: -2px;
+        text-align: center;
+        color: var(--primary, #0047FF);
+    }
+
+    .collection-text {
+        color: var(--primary, #0047ff);
+        text-align: center;
+        font-family: "Poppins-Regular", sans-serif;
+        font-size: 22.08px;
+        letter-spacing: 0.1em;
+        font-weight: 400;
+        text-transform: uppercase;
+        position: relative;
+        align-self: stretch;
+        margin-top: 10px;
+    }
+
+    .shop-button {
+        width: 228.5px;
+        height: 61.82px;
+        position: relative; 
+        margin: 0 auto; 
+    }
+
+    .button-bg {
+        background: var(--primary, #0047ff);
+        border-radius: 11.04px;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        box-shadow: 0px 22.08px 38.64px 0px rgba(0, 0, 0, 0.15);
+    }
+
+    .shop-now-text {
+        color: #ffffff;
+        text-align: center;
+        font-family: "Poppins-Medium", sans-serif;
+        font-size: 17.662166595458984px;
+        line-height: 100%;
+        font-weight: 500;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); 
+        width: 100%; 
+    }
+
+    .bottom-image {
+        border-radius: 11.04px;
+        width: 100%;
+        height: 165.58px; 
+        position: relative;
+        margin-top: 20px; 
+        box-shadow: inherit;
+        object-fit: cover;
+    }
+    .sale-text img {
+    width: 80%;       
+    height: 206px;     
+    display: block;   
+    margin: 0 auto;   
+}
+    @media (max-width: 1024px) {
+        .sign-in-text {
+            margin-left: 20px; 
+        }
+
+        .search-input-wrapper {
+            width: 200px; 
+        }
+        
+        .main-container {
+            padding: 15px;
+        }
+
+        /* Stack all panels vertically on tablet */
+        .content-wrapper {
+            flex-direction: column;
+            gap: 15px;
+            align-items: center; 
+        }
+
+        .left-panel,
+        .right-panel {
+            flex-basis: auto;
+            width: 100%; 
+            max-width: 600px;
+            min-height: 400px; 
+            align-items: center; 
+            padding: 20px 0; 
+        }
+
+        .center-content {
+            width: 100%;
+            max-width: 600px; 
+        }
+        
+        .left-panel-image,
+        .right-panel-image {
+            position: relative;
+            bottom: auto;
+            max-height: 360px;
+        }
+        
+        .left-panel-image {
+            width: 80%; 
+            max-width: 400px;
+        }
+
+        .right-panel-image {
+            width: 80%;
+            max-width: 160px;
+            height: auto;
+        }
+        
+        .top-images-container,
+        .bottom-image {
+            min-height: 120px;
+        }
+
+        .ultimate-text {
+            font-size: 64px; 
+        }
+    }
+@media (max-width: 600px) {
+    .top-header-bar {
+        min-height: 50px;
+        padding: 0 10px;
+    }
+    
+    .sign-in-text {
+        margin-left: 10px;
+        font-size: 14px; 
+    }
+
+    .search-input-wrapper {
+        width: 180px; 
+        height: 30px; 
+        padding: 4px 10px; 
+        gap: 6px; 
+    }
+    
+    .search-input-wrapper input {
+        font-size: 14px;
+    }
+    
+    .search-icon svg,
+    .bag-icon-button svg {
+        width: 30px; 
+        height: 30px;
+    }
+
+    .main-container {
+        padding: 10px;
+    }
+
+    .left-panel,
+    .right-panel {
+        min-height: 300px; 
+        padding: 15px 0;
+    }
+    
+    .center-content {
+        max-width: none;
+        gap: 20px;
+    }
+    
+    .ultimate-text {
+        font-size: 48px; 
+        letter-spacing: -1px;
+    }
+    
+    .collection-text {
+        font-size: 18px;
+    }
+    
+    .shop-button {
+        width: 180px; 
+        height: 50px;
+    }
+    
+    .shop-now-text {
+        font-size: 16px;
+    }
+    
+    .top-images-container,
+    .bottom-image {
+        min-height: 100px;
+    }
+}
+@media (max-width: 1024px) {
+    .sale-box img {
+        width: 70%;    
+        height: auto;  
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+/* Mobile (Max width 600px) */
+@media (max-width: 600px) {
+    .sale-box img {
+        width: 50%;    
+        height: auto;  
+        display: block;
+        margin: 0 auto; 
+    }
+}
+
+.channel-section,
+.channel-section * {
+  box-sizing: border-box;
+}
+
+.channel-section {
+  width: 100%;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.channel-logos-container {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 82px 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 200px;
+  position: relative;
+  box-shadow: 0px 1.21px 2.06px 0px rgba(68,68,68,0.02),
+              0px 5.33px 4.26px 0px rgba(68,68,68,0.04),
+              0px 13.07px 8.5px 0px rgba(68,68,68,0.05),
+              0px 25.18px 16.65px 0px rgba(68,68,68,0.06),
+              0px 42.36px 30.62px 0px rgba(68,68,68,0.08),
+              0px 20px 52.29px 0px rgba(68,68,68,0.04),
+              0px -20px 52.29px 0px rgba(68,68,68,0.04);
+  overflow: hidden;
+}
+
+.channel-logos {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  align-items: center;
+  flex-wrap: nowrap; 
+  width: auto; 
+  animation: scroll-right-to-left 60s linear infinite; 
+}
+.channel-logo-style-a,
+.channel-logo-style-b,
+.channel-logo-style-c,
+.channel-logo-style-d {
+  min-width: 200px; 
+  height: auto; 
+  object-fit: contain; 
+}
+
+@keyframes scroll-right-to-left {
+  0% {
+    transform: translateX(0); 
+  }
+  100% {
+    transform: translateX(-50%); 
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .channel-logos-container {
+    padding: 50px 0;
+    height: auto;
+  }
+  .channel-logos {
+    gap: 40px;
+    animation: scroll-right-to-left 30s linear infinite; 
+  }
+  .channel-logo-style-a,
+  .channel-logo-style-b,
+  .channel-logo-style-c,
+  .channel-logo-style-d {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .channel-logos-container {
+    padding: 30px 0;
+    height: auto;
+  }
+  .channel-logos {
+    gap: 20px;
+    animation: scroll-right-to-left 60s linear infinite; 
+  }
+  .channel-logo-style-a,
+  .channel-logo-style-b,
+  .channel-logo-style-c,
+  .channel-logo-style-d {
+    min-width: 100px;
+  }
+}
+.arrival-section,
+.arrival-section * {
+  box-sizing: border-box;
+}
+
+/* --- Arrival Section (Main Container) --- */
+.arrival-section {
+  padding: 40px 20px 40px 20px; 
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  position: relative;
+  width: 100%;
+  max-width: 100vw; 
+  overflow-x: hidden;
+}
+
+/* --- Title Background (Responsive Scaling) --- */
+.arrival-section__title-bg {
+  color: var(--primary-1, rgba(0, 71, 255, 0.10));
+  font-family: Anton, sans-serif;
+  font-size: 380px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+  opacity: 0.6;
+  position: absolute;
+  left: 50%;
+  top: 20px; 
+  white-space: nowrap;
+
+  transform: translateX(-50%) scaleX(0.7) scaleY(1.2); 
+}
+
+@media (max-width: 768px) {
+  .arrival-section__title-bg {
+    font-size: 100px; 
+    top: 40px; 
+  }
+}
+
+.drop-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  position: relative;
+  max-width: 800px; 
+}
+.drop-info__headline {
+  color: var(--primary, #0047FF);
+  text-align: center;
+  font-family: Anton, sans-serif;
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 790;
+  letter-spacing: 4px;
+
+  transform: scaleY(1.8); 
+  display: inline-block; 
+  margin-top: 68px; 
+}
+
+.drop-info__description {
+  color: var(--black, #00070F);
+  text-align: center;
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 34px; 
+  margin-top: 26px; 
+}
+
+@media (max-width: 600px) {
+  .drop-info__headline {
+    font-size: 28px; 
+  }
+}
+/* --- Products Container --- */
+.products-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  position: relative;
+  width: 100%; 
+}
+.product-categories {
+border-radius: 10px;
+background: #FAFAFA;  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  align-items: center;
+  justify-content: center; 
+  flex-shrink: 0;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto; 
+}
+.category-item,
+.category-item--active {
+  min-width: 150px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 20px; 
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+.category-item--active {
+  background: var(--primary, #0047ff);
+}
+.category-item__label {
+color: #8A8A8A;
+text-align: center;
+font-family: Poppins;
+font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: 100%; /* 16px */}
+.category-item--active .category-item__label {
+  color: #ffffff;
+}
+
+/* --- Product Grid (New Flexible Grid) --- */
+.product-grid {
+  width: 100%;
+  max-width: 1280px; 
+  position: relative;
+  padding: 0 20px;
+
+  display: grid;
+  gap: 40px; 
+  padding-bottom: 40px; 
+  grid-template-columns: repeat(3, 1fr); 
+  justify-items: center;
+}
+
+@media (max-width: 1100px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 15px;
+  }
+}
+
+/* --- Product Card --- */
+.product-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 15px; 
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%; 
+  max-width: 386px; 
+  height: auto; 
+  position: relative;
+  box-shadow: 0px 40px 90px 0px rgba(0, 0, 0, 0.06);
+}
+
+.product-card__image {
+  border-radius: 10px;
+  flex-shrink: 0;
+  width: 100%; 
+  max-width: 336px; 
+  height: 244px; 
+  position: relative;
+  object-fit: cover;
+}
+
+.product-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  position: relative;
+  width: 100%;
+}
+
+.product-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 100%; 
+  max-width: 336px;
+  position: relative;
+}
+.product-card__brand-name {
+  flex-shrink: 0;
+  width: 116px; 
+  height: 43px;
+  position: static;
+}
+.product-card--row-2 .product-card__brand-name {
+  width: 119px;
+}
+.product-card--col-2 .product-card__brand-name {
+  width: 109px; 
+}
+.product-card--col-2.product-card--row-2 .product-card__brand-name {
+  width: 140px; 
+}
+.product-card--col-3 .product-card__brand-name {
+  width: 121px; 
+}
+
+
+.product-card__brand {
+  color: #8a8a8a;
+  text-align: left;
+  font-family: "Poppins-Medium", sans-serif;
+  font-size: 12px;
+  line-height: 12px;
+  font-weight: 500;
+  position: absolute;
+  left: 0px;
+  top: 31px;
+}
+.product-card__name {
+  color: #484848;
+font-weight: 560;
+font-family: Poppins;
+  text-align: left;
+  font-size: 20px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+.product-card__stars {
+  flex-shrink: 0;
+  width: 95px;
+  height: 19px;
+  position: relative;
+  overflow: visible;
+}
+.product-card__reviews {
+color: #484848;
+font-family: Poppins;
+font-size: 12px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;}
+.product-card__footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 100%; 
+  max-width: 336px; 
+  position: relative;
+}
+.product-card__price {
+color: #484848;
+font-family: Anton, sans-serif;
+font-size: 24px;
+font-style: normal;
+font-weight: 800; 
+line-height: 20px; 
+letter-spacing: -0.24px;
+}
+.product-card__stock-status {
+  color: #ff4646;
+  text-align: right;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  position: relative;
+}
+
+.view-more-button {
+  background: var(--primary, #0047ff);
+  border-radius: 10px;
+  padding: 15px 30px; 
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%; 
+  max-width: 207px; 
+  height: 56px;
+  position: relative;
+  box-shadow: 0px 20px 35px 0px rgba(0, 0, 0, 0.15);
+  margin-top: 10px; 
+}
+@media (max-width: 450px) {
+  .view-more-button {
+    max-width: 100%; 
+  }
+}
+
+.view-more-button__label {
+  color: #ffffff;
+  text-align: center;
+  font-family: "Poppins-Regular", sans-serif;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 400;
+  position: relative;
+}
+
+
+:root {
+            --white: #ffffff;
+            --white-1: rgba(233, 234, 236, 0.1);
+            --primary: #0047ff;
+        }
+
+        .vibe-frame-200,
+        .vibe-frame-200 * {
+            box-sizing: border-box;
+        }
+
+        .vibe-frame-200 {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            align-items: center;
+            justify-content: flex-start;
+            flex-shrink: 0;
+            position: relative;
+width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;              min-height: 605px;
+        }
+        .vibe-frame-container {
+            align-self: stretch;
+            flex-shrink: 0;
+            height: 525px;
+            position: relative;
+            max-width: 1360px; 
+            width: 100%; margin: 0 auto; overflow: hidden
+        }
+        .vibe-image-left {
+            border-radius: 0px;
+            width: 680px;
+            height: 525px;
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            overflow: visible;
+            object-fit: cover;
+            content: url('/public/images/rectangle.png'); 
+        }
+        .vibe-image-right {
+            border-radius: 0px;
+            width: 830.5px;
+            height: 525px;
+            position: absolute;
+            left: 529.5px;
+            top: 0px;
+            overflow: visible;
+            object-fit: cover;
+              content: url('/public/images/Rectangle\ 34624235.png');
+        }
+        .vibe-shop-button {
+            background: var(--white-1);
+            border-radius: 10px;
+            border-style: solid;
+            border-color: var(--white);
+            border-width: 1px;
+            padding: 20px 50px;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            height: 56px;
+            position: absolute;
+            left: 1158px;
+            top: 23px;
+            box-shadow: 0px 20px 35px 0px rgba(0, 0, 0, 0.15);
+            cursor: pointer; 
+        }
+        .vibe-shop-now-text {
+            color: var(--white);
+            text-align: center;
+            font-family: "Poppins-SemiBold", sans-serif;
+            font-size: 16px;
+            line-height: 100%;
+            font-weight: 600;
+            position: relative;
+        }
+        .vibe-tee-title {
+            color: var(--white);
+            text-align: left;
+            font-family: "DharmaGothicC-ExBoldItalic", sans-serif;
+            font-size: 40px;
+            line-height: 70px;
+            letter-spacing: 0.02em;
+            font-weight: 400;
+            font-style: italic;
+            text-transform: uppercase;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 188px;
+            z-index: 10; 
+        }
+        .vibe-slider-dots {
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+            align-items: center;
+            justify-content: flex-start;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 14px;
+            z-index: 10;
+        }
+        .vibe-dot-inactive {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            flex-shrink: 0;
+            width: 11px;
+            height: 11px;
+            position: relative;
+            backdrop-filter: blur(19px);
+        }
+        .vibe-dot-active {
+            background: var(--primary);
+            border-radius: 45.83px;
+            flex-shrink: 0;
+            width: 44px;
+            height: 11px;
+            position: relative;
+        }
+        /* ========================= RESPONSIVE MEDIA QUERIES ========================= */
+
+/* Large tablets / smaller desktops */
+@media (max-width: 1360px) {
+    .vibe-frame-container {
+        height: 450px;
+    }
+
+    .vibe-image-left {
+        width: 50%;
+        max-width: 680px;
+        height: 450px;
+    }
+
+    .vibe-image-right {
+        width: 50%;
+        max-width: 830.5px;
+        height: 450px;
+        left: 50%; 
+    }
+
+    .vibe-shop-button {
+        left: auto;
+        right: 40px;
+        top: 20px;
+        padding: 18px 45px;
+        height: 50px;
+    }
+
+    .vibe-tee-title {
+        font-size: 60px;
+        line-height: 60px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .vibe-frame-container {
+        height: 400px;
+    }
+
+    .vibe-image-left {
+        width: 60%;
+        height: 400px;
+    }
+
+    .vibe-image-right {
+        width: 60%;
+        height: 400px;
+        left: 40%;
+    }
+
+    .vibe-shop-button {
+        right: 30px;
+        padding: 15px 40px;
+        height: 48px;
+    }
+
+    .vibe-tee-title {
+        font-size: 50px;
+        line-height: 50px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 768px) {
+    .vibe-frame-container {
+        height: 350px;
+    }
+
+    .vibe-image-left {
+        width: 100%;
+        height: 350px;
+        left: 0;
+    }
+
+    .vibe-image-right {
+        width: 100%;
+        height: 350px;
+        left: 0;
+        top: 0; /* stack exactly */
+    }
+
+    .vibe-shop-button {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        top: 280px; /* below images */
+        padding: 12px 25px;
+        height: 40px;
+    }
+
+    .vibe-tee-title {
+        font-size: 36px;
+        line-height: 36px;
+        left: 10px;
+        top: 10px;
+        width: auto;
+    }
+
+    .vibe-slider-dots {
+        bottom: 5px;
+    }
+}
+
+</style></head>
+<body>
+
+    <div class="top-header-bar">
+        <a href="#" class="sign-in-text">Sign in</a>
+
+<div class="search-container">
+    <!-- Search Box -->
+    <div class="search-input-wrapper">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.58362 1.54167C14.0163 1.54185 17.6246 5.15092 17.6246 9.58366C17.6245 14.0163 14.0162 17.6245 9.58362 17.6247C5.15087 17.6247 1.5418 14.0164 1.54163 9.58366C1.54163 5.15081 5.15076 1.54167 9.58362 1.54167ZM9.58362 2.94987C5.92226 2.94987 2.94983 5.92984 2.94983 9.58366C2.95001 13.2373 5.92237 16.2165 9.58362 16.2165C13.2447 16.2163 16.2163 13.2372 16.2164 9.58366C16.2164 5.92995 13.2448 2.95005 9.58362 2.94987Z" fill="white" stroke="white" stroke-width="0.25"/>
+            <path d="M16.1365 16.1365C16.427 15.8461 16.9065 15.8461 17.197 16.1365L18.863 17.8035C19.1535 18.094 19.1535 18.5726 18.863 18.8631C18.7135 19.0127 18.5233 19.0837 18.3337 19.0838C18.144 19.0838 17.9531 19.0128 17.8035 18.8631L16.1365 17.1971C15.846 16.9066 15.846 16.427 16.1365 16.1365Z" fill="white" stroke="white" stroke-width="0.25"/>
+        </svg>
+        <input type="text" placeholder="Search">
+    </div>
+
+    <!-- Bag svg -->
+    <div class="bag-icon-button">
+<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-25" y="-25" width="94" height="94"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(12.5px);clip-path:url(#bgblur_0_2009_290_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="25">
+<rect x="0.5" y="0.5" width="43" height="43" rx="21.5" fill="#E9EAEC" fill-opacity="0.1"/>
+<rect x="0.25" y="0.25" width="43.5" height="43.5" rx="21.75" stroke="#E9EAEC" stroke-opacity="0.5" stroke-width="0.5"/>
+<path d="M18.1666 17.2083H25.8333C27.6403 17.2083 28.5438 17.2083 29.1052 17.7697C29.6666 18.3311 29.6666 19.2346 29.6666 21.0417V24.875C29.6666 28.0373 29.6666 29.6185 28.6842 30.6009C27.7017 31.5833 26.1206 31.5833 22.9583 31.5833H21.0416C17.8792 31.5833 16.2981 31.5833 15.3157 30.6009C14.3333 29.6185 14.3333 28.0373 14.3333 24.875V21.0417C14.3333 19.2346 14.3333 18.3311 14.8946 17.7697C15.456 17.2083 16.3595 17.2083 18.1666 17.2083Z" stroke="#E9EAEC" stroke-width="1.4375" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.8334 19.6042C25.8334 15.8993 24.1171 12.4167 22.0001 12.4167C19.883 12.4167 18.1667 15.8993 18.1667 19.6042" stroke="#E9EAEC" stroke-width="1.4375" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_2009_290_clip_path" transform="translate(25 25)"><rect x="0.5" y="0.5" width="43" height="43" rx="21.5"/>
+</clipPath></defs>
+</svg>
+    </div>
+</div>
+    </div>
+<nav class="navbar navbar-expand-lg bg-white">
+    <div class="container-fluid mx-5">
+<a class="navbar-brand navbar-brand-custom" href="#">
+    <img src="/public/images/lOGO.png" alt="Luxury Vibe Logo" style="height: 40px;">
+</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="womanDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        WOMAN
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="womanDropdown">
+                        <li><a class="dropdown-item" href="#">Bags</a></li>
+                        <li><a class="dropdown-item" href="#">Shoes</a></li>
+                        <li><a class="dropdown-item" href="#">Apparel</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="manDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        MAN
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="manDropdown">
+                        <li><a class="dropdown-item" href="#">Wallets</a></li>
+                        <li><a class="dropdown-item" href="#">Belts</a></li>
+                        <li><a class="dropdown-item" href="#">Watches</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="collectionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        COLLECTIONS
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="collectionsDropdown">
+                        <li><a class="dropdown-item" href="#">Summer 2025</a></li>
+                        <li><a class="dropdown-item" href="#">Classic Vibe</a></li>
+                        <li><a class="dropdown-item" href="#">Limited Edition</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="saleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        SALE
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="saleDropdown">
+                        <li><a class="dropdown-item" href="#">Up to 50% Off</a></li>
+                        <li><a class="dropdown-item" href="#">Final Clearance</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="main-container">
+  <div class="content-wrapper">
+    <div class="left-panel">
+      <img class="left-panel-image" src="/public/images/image 2 28.png" />
+    </div>
+    <div class="center-content">
+      <div class="top-images-container">
+        <div class="top-images-bg"></div>
+<div class="top-images-inner">
+    <img class="top-image-main" src="/public/images/image.png" />
+</div>
+      </div>
+      <div class="text-button-group">
+        <div class="text-group-inner">
+          <div class="text-stack">
+            <div class="ultimate-box">
+              <div class="ultimate-text">ULTIMATE</div>
+            </div>
+            <div class="sale-box">
+              <div class="sale-text">   
+                       <img class="" src="/public/images/SALE.png" />
+</div>
+            </div>
+          </div>
+          <div class="collection-text">NEW COLLECTION</div>
+        </div>
+        <div class="shop-button">
+          <div class="button-bg"></div>
+          <div class="shop-now-text">SHOP NOW</div>
+        </div>
+      </div>
+      <div class="top-images-container">
+        <img class="bottom-image" src="/public/images/image (1).png" />
+      </div>
+    </div>
+    <div class="right-panel">
+      <img class="right-panel-image" src="/public/images/image 227.png" />
+    </div>
+  </div>
+</div>
+<div class="channel-section">
+  <div class="channel-logos-container">
+    <div class="channel-logos">
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (1).png" />
+      <img class="channel-logo-style-b" src="/public/images/logo (2).png" />
+      <img class="channel-logo-style-c" src="/public/images/logo (3).png" />
+      <img class="channel-logo-style-a" src="/public/images/logo (4).png" />
+      <img class="channel-logo-style-d" src="/public/images/logo (5).png" />
+    </div>
+  </div>
+</div>  
+<div class="arrival-section">
+  <div class="arrival-section__title-bg">Arrivals</div>
+  <div class="drop-info">
+    <div class="drop-info__headline">This Month’s Drop!</div>
+    <div class="drop-info__description">
+      The streets just got an upgrade. Discover our latest collection built for
+      the bold — <br />premium fabrics, fearless designs, and limited-edition pieces
+      that define the <br />Luxury Vibe movement. Once they’re gone, they’re gone.
+    </div>
+  </div>
+  <div class="products-container">
+    <div class="product-categories" id="product-categories">
+      <div class="category-item" data-category="men-fashion">
+        <div class="category-item__label">Men’s Fashion</div>
+      </div>
+      <div class="category-item category-item--active" data-category="women-fashion">
+        <div class="category-item__label">Women’s Fashion</div>
+      </div>
+      <div class="category-item" data-category="women-accessories">
+        <div class="category-item__label">Women Accessories</div>
+      </div>
+      <div class="category-item" data-category="men-accessories">
+        <div class="category-item__label">Men Accessories</div>
+      </div>
+      <div class="category-item" data-category="discount-deals">
+        <div class="category-item__label">Discount Deals</div>
+      </div>
+    </div>
+    
+    <div class="dynamic-product-content">
+      
+      <div class="product-grid" id="women-fashion">
+        <div class="product-card">
+          <img class="product-card__image" src="/public/images/images.png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Shiny Dress</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--row-2">
+          <img class="product-card__image" src="/public/images/images (1).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">White Dress</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/images (2).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Long Dress</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-2 product-card--row-2">
+          <img class="product-card__image" src="/public/images/images (3).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Colorful Dress</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-3">
+          <img class="product-card__image" src="/public/images/images (4).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Full Sweater</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-3 product-card--row-2">
+          <img class="product-card__image" src="/public/images/images (5).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">White Shirt</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-grid" id="men-fashion" style="display: none;">
+        <div class="product-card product-card--col-3">
+          <img class="product-card__image" src="/public/images/mn2.jpeg" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Full Sweater</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/men3.jpeg" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name"> Gentlemen’s Wear</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/men4.jpeg" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name"> Menswear Classic</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$92.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      <div class="product-grid" id="women-accessories" style="display: none;">
+        <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/images (2).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Long Dress</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+      </div>
+      <div class="product-grid" id="men-accessories" style="display: none;">
+                <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/download.jpeg" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name"> Modern Style</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+
+                <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/mens_accessories_480x480.webp" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">  Classic Edg</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$99.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="product-grid" id="discount-deals" style="display: none;">
+                        <div class="product-card product-card--col-2">
+          <img class="product-card__image" src="/public/images/download.jpeg" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name"> Modern Style</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card product-card--row-2">
+          <img class="product-card__image" src="/public/images/images (1).png" />
+          <div class="product-card__details">
+            <div class="product-card__header">
+              <div class="product-card__brand-name">
+                <div class="product-card__brand">Al Karam</div>
+                <div class="product-card__name">Big Deals</div>
+              </div>
+              <img class="product-card__stars" src="/public/images/stars.png" />
+            </div>
+            <div class="product-card__reviews">(4.1k) Customer Reviews</div>
+            <div class="product-card__footer">
+              <div class="product-card__price">$95.50</div>
+              <div class="product-card__stock-status">Almost Sold Out</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="product-grid" id="women-accessories" style="display: none;">
+        <p style="text-align: center; width: 100%;">Women Accessories products will be shown here.</p>
+      </div>
+      <div class="product-grid" id="men-accessories" style="display: none;">
+        <p style="text-align: center; width: 100%;">Men Accessories products will be shown here.</p>
+      </div>
+      <div class="product-grid" id="discount-deals" style="display: none;">
+        <p style="text-align: center; width: 100%;">Discount Deals will be shown here.</p>
+      </div>
+
+    </div>
+    <div class="view-more-button">
+      <div class="view-more-button__label">View More</div>
+    </div>
+  </div>
+</div>
+<div class="vibe-frame-200">
+        <div class="vibe-frame-container">
+            <img class="vibe-image-left" src="/public/images/rectangle.png" alt="Model wearing Vibe Tee, left view" />
+            <img class="vibe-image-right" src="/public/images/Rectangle 34624235.png" alt="Model wearing Vibe Tee, right view" />
+
+            <div class="vibe-shop-button">
+                <div class="vibe-shop-now-text">Shop Now</div>
+            </div>
+
+            <div class="vibe-tee-title">Vibe Signature Tee</div>
+
+            <div class="vibe-slider-dots">
+                <div class="vibe-dot-inactive"></div> <div class="vibe-dot-inactive"></div> <div class="vibe-dot-active"></div>   <div class="vibe-dot-inactive"></div> <div class="vibe-dot-inactive"></div> <div class="vibe-dot-inactive"></div> </div>
+        </div>
+    </div><script>
+document.addEventListener('DOMContentLoaded', () => {
+    const categoryItems = document.querySelectorAll('.category-item');
+    categoryItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const targetCategory = item.getAttribute('data-category');
+            categoryItems.forEach(i => {
+                i.classList.remove('category-item--active');
+            });
+            item.classList.add('category-item--active');
+            const productGrids = document.querySelectorAll('.product-grid');
+            productGrids.forEach(grid => {
+                grid.style.display = 'none';
+            });
+            const activeGrid = document.getElementById(targetCategory);
+            if (activeGrid) {
+                activeGrid.style.display = 'grid'; 
+            }
+        });
+    });
+});
+</script>    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>
